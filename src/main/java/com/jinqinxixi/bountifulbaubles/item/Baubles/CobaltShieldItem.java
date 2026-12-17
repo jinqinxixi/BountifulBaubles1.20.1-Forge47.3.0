@@ -114,12 +114,16 @@ public class CobaltShieldItem extends ModifiableBaubleItem implements Equipable{
 
     @Override
     public void onEquip(SlotContext slotContext, ItemStack prevStack, ItemStack stack) {
+        // 必须调父类：父类 onEquip 会猜出修饰符并 applyModifier（把属性加到玩家身上）。
+        // 漏掉 super 的话钴盾戴上后属性不生效（黑曜石盾/安卡盾都是自己走 applyModifier 的）。
+        super.onEquip(slotContext, prevStack, stack);
         LivingEntity entity = slotContext.entity();
         entity.getPersistentData().putBoolean("CobaltShieldEquipped", true);
     }
 
     @Override
     public void onUnequip(SlotContext slotContext, ItemStack newStack, ItemStack stack) {
+        super.onUnequip(slotContext, newStack, stack);
         LivingEntity entity = slotContext.entity();
         entity.getPersistentData().remove("CobaltShieldEquipped");
     }

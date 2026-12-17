@@ -137,7 +137,8 @@ dependencies {
     annotationProcessor "com.github.LlamaLad7:MixinExtras:0.2.0-beta.8"
     runtimeOnly "com.github.LlamaLad7:MixinExtras:0.2.0-beta.8"
 
-    implementation fg.deobf("curse.maven:first-aid-276837:5531834")
+    // 开发环境禁用医疗护理（First Aid）：compileOnly 只在编译期提供 API（compat 代码照常能编），运行时不再加载。
+    compileOnly fg.deobf("curse.maven:first-aid-276837:5531834")
 }
 
 tasks.named('processResources', ProcessResources).configure {
